@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CesyLopLop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="chat-card">
+    <div class="chat-header">🤍 Me And You 🤍</div>
+    <div class="messages" id="messages"></div>
+    <form class="composer" id="composer" onsubmit="return false">
+      <input id="input" placeholder="Tulis pesan..." />
+      <button class="send-btn" id="send">Kirim</button>
+    </form>
+  </div>
+  <script>
+    const messagesEl = document.getElementById('messages');
+    const msgs = [
+     {text:'haii Cantik', side:'left', time:'09:32'},
+      {text:'iyah kenapa?', side:'right', time:'09:32'},
+      {text:'maaf yah aku sudah sakitin kamu, buat kamu nangis', side:'left', time:'09:33'},
+      {text:'iyah,gpp kok', side:'right', time:'09:33'},
+      {text:'kamu gimana?,gpp kan?', side:'left',time:'09:34'},
+      {text:'jangan pernah nangis cuman karena laki" yah cantiik, aku tau kamu itu perempuan kuat.Semangat', side:'left', time:'09:34'},
+      {text:'I Love You Cantii🤍', side:'left', time:'09:34'},
+      {text:'I Love You To Gantenk🤍', side:'right', time:'09:35'},
+      {text:'Semangat Yah', side:'left', time:'09:35'},
+    ];
+    let index = 0;
+    function showNextMsg(){
+      if(index >= msgs.length) return;
+      const m = msgs[index];
+      const el = document.createElement('div');
+      el.className = 'msg ' + m.side;
+      el.innerHTML = m.text + `<div class="time">${m.time}</div>`;
+      messagesEl.appendChild(el);
+      setTimeout(()=> el.classList.add('show'), 50);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      index++;
+      setTimeout(showNextMsg, 1400);
+    }
+    showNextMsg();
+
+    const inputEl = document.getElementById('input');
+    document.getElementById('send').addEventListener('click', ()=>{
+      const v = inputEl.value.trim();
+      if(!v) return;
+      const el = document.createElement('div');
+      el.className = 'msg right show';
+      el.innerHTML = v + `<div class="time">${new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</div>`;
+      messagesEl.appendChild(el);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      inputEl.value = '';
+    });
+  </script>
+</body>
+</html>
